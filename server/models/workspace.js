@@ -55,6 +55,7 @@ const Workspace = {
     "agentModel",
     "queryRefusalResponse",
     "vectorSearchMode",
+    "enableInlineCitations",
   ],
 
   validations: {
@@ -128,6 +129,9 @@ const Workspace = {
       )
         return "default";
       return value;
+    },
+    enableInlineCitations: (value) => {
+      return value === true || value === "true";
     },
   },
 

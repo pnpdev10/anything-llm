@@ -20,6 +20,7 @@ import paths from "@/utils/paths";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { chatQueryRefusalResponse } from "@/utils/chat";
+import CitationRenderer from "../InlineCitation/CitationRenderer";
 
 const HistoricalMessage = ({
   uuid = v4(),
@@ -27,6 +28,7 @@ const HistoricalMessage = ({
   role,
   workspace,
   sources = [],
+  sourceMapping = {},
   attachments = [],
   error = false,
   feedbackScore = null,
@@ -116,6 +118,8 @@ const HistoricalMessage = ({
                 role={role}
                 message={message}
                 expanded={isLastMessage}
+                sources={sources}
+                sourceMapping={sourceMapping}
               />
               {isRefusalMessage && (
                 <Link
@@ -212,7 +216,7 @@ function ChatAttachments({ attachments = [] }) {
 }
 
 const RenderChatContent = memo(
-  ({ role, message, expanded = false }) => {
+  ({ role, message, expanded = false, sources = [], sourceMapping = {} }) => {
     // If the message is not from the assistant, we can render it directly
     // as normal since the user cannot think (lol)
     if (role !== "assistant")
@@ -253,12 +257,17 @@ const RenderChatContent = memo(
         {thoughtChain && (
           <ThoughtChainComponent content={thoughtChain} expanded={expanded} />
         )}
-        <span
+        <CitationRenderer
+          sources={sources}
+          sourceMapping={sourceMapping}
           className="flex flex-col gap-y-1"
-          dangerouslySetInnerHTML={{
-            __html: DOMPurify.sanitize(renderMarkdown(msgToRender)),
-          }}
-        />
+        >
+          <span
+            dangerouslySetInnerHTML={{
+              __html: DOMPurify.sanitize(renderMarkdown(msgToRender)),
+            }}
+          />
+        </CitationRenderer>
       </>
     );
   },
@@ -266,7 +275,9 @@ const RenderChatContent = memo(
     return (
       prevProps.role === nextProps.role &&
       prevProps.message === nextProps.message &&
-      prevProps.expanded === nextProps.expanded
+      prevProps.expanded === nextProps.expanded &&
+      prevProps.sources === nextProps.sources &&
+      prevProps.sourceMapping === nextProps.sourceMapping
     );
   }
 );

@@ -241,6 +241,14 @@ const TRANSLATIONS = {
         "Jo højere tallet er, desto mere kreative bliver svarene. For nogle modeller kan for høje værdier føre til usammenhængende svar.",
       hint: "De fleste LLM'er har forskellige acceptable intervaller for gyldige værdier. Konsulter din LLM-udbyder for den information.",
     },
+    inline_citations: {
+      title: "Inline Citations",
+      description:
+        "When enabled, AI responses will include numbered references [1], [2] that link directly to source documents within the text. Click on any citation to view the source details.",
+      preview_label: "Preview:",
+      preview_text: "The system uses JWT authentication ",
+      preview_text_end: " with refresh tokens ",
+    },
   },
   "vector-workspace": {
     identifier: "Identifikator for vektordatabase",

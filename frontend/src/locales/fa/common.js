@@ -231,6 +231,14 @@ const TRANSLATIONS = {
         "هر چه عدد بالاتر باشد، خلاقیت بیشتر است. برای برخی مدل‌ها، تنظیم بسیار بالا می‌تواند منجر به پاسخ‌های نامفهوم شود.",
       hint: "اکثر LLMها محدوده‌های مختلفی از مقادیر معتبر را دارند. برای این اطلاعات به ارائه‌دهنده LLM خود مراجعه کنید.",
     },
+    inline_citations: {
+      title: "Inline Citations",
+      description:
+        "When enabled, AI responses will include numbered references [1], [2] that link directly to source documents within the text. Click on any citation to view the source details.",
+      preview_label: "Preview:",
+      preview_text: "The system uses JWT authentication ",
+      preview_text_end: " with refresh tokens ",
+    },
   },
   "vector-workspace": {
     identifier: "شناسه پایگاه داده برداری",

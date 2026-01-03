@@ -325,6 +325,14 @@ const TRANSLATIONS = {
         "Jo lielāks skaitlis, jo radošākas atbildes. Dažiem modeļiem tas var novest pie nesaprotamām atbildēm, ja iestatīts pārāk augsts.",
       hint: "Lielākajai daļai LLM ir dažādi pieņemami derīgo vērtību diapazoni. Konsultējieties ar savu LLM pakalpojumu sniedzēju par šo informāciju.",
     },
+    inline_citations: {
+      title: "Inline Citations",
+      description:
+        "When enabled, AI responses will include numbered references [1], [2] that link directly to source documents within the text. Click on any citation to view the source details.",
+      preview_label: "Preview:",
+      preview_text: "The system uses JWT authentication ",
+      preview_text_end: " with refresh tokens ",
+    },
   },
   "vector-workspace": {
     identifier: "Vektoru datubāzes identifikators",

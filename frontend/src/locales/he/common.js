@@ -319,6 +319,14 @@ const TRANSLATIONS = {
         "ככל שהמספר גבוה יותר, כך התגובה יצירתית יותר. עבור מודלים מסוימים, הדבר עלול להוביל לתגובות לא קוהרנטיות כאשר הערך גבוה מדי.",
       hint: "לרוב מודלי ה-LLM יש טווחי ערכים קבילים שונים. עיין במידע של ספק ה-LLM שלך.",
     },
+    inline_citations: {
+      title: "Inline Citations",
+      description:
+        "When enabled, AI responses will include numbered references [1], [2] that link directly to source documents within the text. Click on any citation to view the source details.",
+      preview_label: "Preview:",
+      preview_text: "The system uses JWT authentication ",
+      preview_text_end: " with refresh tokens ",
+    },
   },
   "vector-workspace": {
     identifier: "מזהה מסד נתונים וקטורי",

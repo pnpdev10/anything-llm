@@ -9,6 +9,7 @@ import {
   THOUGHT_REGEX_OPEN,
   ThoughtChainComponent,
 } from "../ThoughtContainer";
+import CitationRenderer from "../InlineCitation/CitationRenderer";
 
 const PromptReply = ({
   uuid,
@@ -17,6 +18,7 @@ const PromptReply = ({
   error,
   workspace,
   sources = [],
+  sourceMapping = {},
   closed = true,
 }) => {
   const assistantBackgroundColor = "bg-theme-bg-chat";
@@ -70,6 +72,9 @@ const PromptReply = ({
           <RenderAssistantChatContent
             key={`${uuid}-prompt-reply-content`}
             message={reply}
+            sources={sources}
+            sourceMapping={sourceMapping}
+            closed={closed}
           />
         </div>
         <Citations sources={sources} />
@@ -94,7 +99,12 @@ export function WorkspaceProfileImage({ workspace }) {
   return <UserIcon user={{ uid: workspace.slug }} role="assistant" />;
 }
 
-function RenderAssistantChatContent({ message }) {
+function RenderAssistantChatContent({
+  message,
+  sources = [],
+  sourceMapping = {},
+  closed = false,
+}) {
   const contentRef = useRef("");
   const thoughtChainRef = useRef(null);
 
@@ -124,6 +134,14 @@ function RenderAssistantChatContent({ message }) {
       <ThoughtChainComponent ref={thoughtChainRef} content="" expanded={true} />
     );
 
+  // Wrap with CitationRenderer when stream is closed for proper click handling
+  const messageContent = (
+    <span
+      className="break-words"
+      dangerouslySetInnerHTML={{ __html: renderMarkdown(contentRef.current) }}
+    />
+  );
+
   return (
     <div className="flex flex-col gap-y-1">
       {message.match(THOUGHT_REGEX_COMPLETE) && (
@@ -133,10 +151,17 @@ function RenderAssistantChatContent({ message }) {
           expanded={true}
         />
       )}
-      <span
-        className="break-words"
-        dangerouslySetInnerHTML={{ __html: renderMarkdown(contentRef.current) }}
-      />
+      {closed ? (
+        <CitationRenderer
+          sources={sources}
+          sourceMapping={sourceMapping}
+          className="break-words"
+        >
+          {messageContent}
+        </CitationRenderer>
+      ) : (
+        messageContent
+      )}
     </div>
   );
 }
