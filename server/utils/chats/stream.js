@@ -12,6 +12,10 @@ const {
   recentChatHistory,
   sourceIdentifier,
 } = require("./index");
+const {
+  buildCitationInstructions,
+  workspaceHasCitationsEnabled,
+} = require("./citationPrompt");
 
 const VALID_CHAT_MODE = ["chat", "query"];
 
@@ -195,6 +199,14 @@ async function streamChatWithWorkspace(
   contextTexts = [...contextTexts, ...filledSources.contextTexts];
   sources = [...sources, ...vectorSearchResults.sources];
 
+  // Build citation instructions if inline citations are enabled for this workspace
+  const citationsEnabled = workspaceHasCitationsEnabled(workspace);
+  const { instructions: citationInstructions, sourceMapping } =
+    buildCitationInstructions(sources, {
+      enabled: citationsEnabled,
+      maxSources: 10,
+    });
+
   // If in query mode and no context chunks are found from search, backfill, or pins -  do not
   // let the LLM try to hallucinate a response or use general knowledge and exit early
   if (chatMode === "query" && contextTexts.length === 0) {
@@ -228,9 +240,16 @@ async function streamChatWithWorkspace(
 
   // Compress & Assemble message to ensure prompt passes token limit with room for response
   // and build system messages based on inputs and history.
+  // If inline citations are enabled, append citation instructions to the system prompt.
+  const baseSystemPrompt = await chatPrompt(workspace, user);
+  const systemPromptWithCitations =
+    citationsEnabled && citationInstructions
+      ? `${baseSystemPrompt}\n\n${citationInstructions}`
+      : baseSystemPrompt;
+
   const messages = await LLMConnector.compressMessages(
     {
-      systemPrompt: await chatPrompt(workspace, user),
+      systemPrompt: systemPromptWithCitations,
       userPrompt: updatedMessage,
       contextTexts,
       chatHistory,
@@ -256,6 +275,7 @@ async function streamChatWithWorkspace(
     writeResponseChunk(response, {
       uuid,
       sources,
+      sourceMapping: citationsEnabled ? sourceMapping : {},
       type: "textResponseChunk",
       textResponse: completeText,
       close: true,
@@ -270,6 +290,7 @@ async function streamChatWithWorkspace(
     completeText = await LLMConnector.handleStream(response, stream, {
       uuid,
       sources,
+      sourceMapping: citationsEnabled ? sourceMapping : {},
     });
     metrics = stream.metrics;
   }
@@ -281,6 +302,7 @@ async function streamChatWithWorkspace(
       response: {
         text: completeText,
         sources,
+        sourceMapping: citationsEnabled ? sourceMapping : {},
         type: chatMode,
         attachments,
         metrics,
