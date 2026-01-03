@@ -1124,3 +1124,72 @@ does not extend the close button beyond the viewport. */
   -webkit-animation: fadein 0.3s linear forwards;
   animation: fadein 0.3s linear forwards;
 }
+
+/**
+ * ==============================================
+ * Inline Citation Styles
+ * ==============================================
+ */
+
+/* Inline citation link styling */
+.inline-citation {
+  color: #60a5fa; /* blue-400 */
+  font-weight: 600;
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: color 0.15s ease-in-out, text-decoration 0.15s ease-in-out;
+  text-decoration: none;
+  padding: 0 2px;
+  border-radius: 2px;
+  vertical-align: super;
+  line-height: 0;
+}
+
+.inline-citation:hover {
+  color: #93c5fd; /* blue-300 */
+  text-decoration: underline;
+}
+
+.inline-citation:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.5);
+}
+
+.inline-citation:active {
+  color: #3b82f6; /* blue-500 */
+}
+
+/* Light theme adjustments */
+[data-theme="light"] .inline-citation {
+  color: #2563eb; /* blue-600 */
+}
+
+[data-theme="light"] .inline-citation:hover {
+  color: #1d4ed8; /* blue-700 */
+}
+
+/* Citation badge component styling */
+.inline-citation-badge {
+  display: inline;
+  background: transparent;
+  border: none;
+  padding: 0 2px;
+  margin: 0;
+  font-family: inherit;
+}
+
+/* Animation for citation appearance */
+@keyframes citationFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.inline-citation {
+  animation: citationFadeIn 0.2s ease-out;
+}
