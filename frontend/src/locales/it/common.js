@@ -234,6 +234,14 @@ const TRANSLATIONS = {
         "Più alto è il numero, più è creativo. Per alcuni modelli questo può portare a risposte incoerenti se troppo elevato.",
       hint: "La maggior parte degli LLM ha vari intervalli accettabili di valori validi. Consulta il tuo fornitore LLM per queste informazioni.",
     },
+    inline_citations: {
+      title: "Inline Citations",
+      description:
+        "When enabled, AI responses will include numbered references [1], [2] that link directly to source documents within the text. Click on any citation to view the source details.",
+      preview_label: "Preview:",
+      preview_text: "The system uses JWT authentication ",
+      preview_text_end: " with refresh tokens ",
+    },
   },
   "vector-workspace": {
     identifier: "Identificatore del database vettoriale",

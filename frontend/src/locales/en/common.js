@@ -346,6 +346,14 @@ const TRANSLATIONS = {
         "The higher the number the more creative. For some models this can lead to incoherent responses when set too high.",
       hint: "Most LLMs have various acceptable ranges of valid values. Consult your LLM provider for that information.",
     },
+    inline_citations: {
+      title: "Inline Citations",
+      description:
+        "When enabled, AI responses will include numbered references [1], [2] that link directly to source documents within the text. Click on any citation to view the source details.",
+      preview_label: "Preview:",
+      preview_text: "The system uses JWT authentication ",
+      preview_text_end: " with refresh tokens ",
+    },
   },
 
   // Vector Database
